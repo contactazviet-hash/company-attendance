@@ -1,0 +1,45 @@
+/* Card & layout chung */
+.ca-card {
+  background:#fff; border:1px solid #dcdcde; border-radius:12px;
+  padding:16px; box-shadow:0 1px 2px rgba(0,0,0,.04); margin-bottom:12px;
+}
+.ca-card h2 { margin:0 0 12px; font-size:16px; }
+.ca-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width: 1024px){ .ca-grid-2 { grid-template-columns:1fr; } }
+
+/* Badge & trạng thái */
+.ca-badge { display:inline-block; padding:2px 6px; border-radius:8px; font-size:11px; line-height:1.4; margin-left:6px; }
+.ca-badge--overdue { background:#dc3232; color:#fff; }
+
+/* Bảng */
+table.widefat.ca-table th, table.widefat.ca-table td { vertical-align:top; }
+table.widefat.ca-table th:last-child, table.widefat.ca-table td:last-child { white-space:nowrap; }
+
+/* Form filter gọn */
+.ca-filter-grid {
+  display:grid; grid-template-columns:repeat(6,1fr); gap:8px; align-items:end;
+}
+@media (max-width: 1024px){ .ca-filter-grid { grid-template-columns:1fr 1fr; } }
+.ca-filter-grid label { display:block; }
+.ca-filter-grid input[type="date"], .ca-filter-grid select { width:100%; }
+
+/* Form chỉnh sửa task */
+.ca-edit-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+@media (max-width: 1024px){ .ca-edit-grid { grid-template-columns:1fr; } }
+.ca-edit-grid textarea { width:100%; }
+
+/* Checklist */
+.ca-checklist { list-style:none; padding-left:0; margin:0; }
+.ca-checklist li { margin:6px 0; }
+.ca-checklist .is-done { text-decoration:line-through; opacity:.75; }
+
+/* Calendar tags dùng chung */
+.ca-tag {
+  display:block; background:#f8f9fa; border:1px solid #e5e7eb;
+  border-radius:6px; padding:3px 6px; margin:3px 0; font-size:12px;
+}
+.ca-tag.overdue { border-color:#dc3232; }
+/* Base nhỏ cho trang Công việc */
+body.attendance_page_ca-tasks .ca-card h2{
+  margin:0 0 12px;
+}

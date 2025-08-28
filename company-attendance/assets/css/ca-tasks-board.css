@@ -1,0 +1,106 @@
+/* ===== Scope: mọi trang admin có page=ca-tasks ===== */
+body[class*="_page_ca-tasks"] .ca-board,
+body[class*="_page_ca-tasks"] .kanban-board{
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(5, minmax(220px,1fr));
+  align-items:start;
+}
+
+/* Cột */
+body[class*="_page_ca-tasks"] .ca-col,
+body[class*="_page_ca-tasks"] .kanban-col{
+  /* chỉ cần wrap; khối “drop” mới có viền/bo */
+}
+
+/* Tiêu đề cột */
+body[class*="_page_ca-tasks"] .ca-col > h3,
+body[class*="_page_ca-tasks"] .kanban-col > h3{
+  margin:0 0 8px;
+  font-size:14px;
+  font-weight:600;
+  color:#111827;
+}
+
+/* Thân cột (vùng thả) */
+body[class*="_page_ca-tasks"] .ca-drop,
+body[class*="_page_ca-tasks"] .kanban-col .items{
+  padding:12px;
+  min-height:90px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+
+/* ===== Card (hỗ trợ cả .ca-card-task và .ca-task-card) ===== */
+body[class*="_page_ca-tasks"] .ca-card-task,
+body[class*="_page_ca-tasks"] .ca-task-card,
+body[class*="_page_ca-tasks"] .kanban-card,
+body[class*="_page_ca-tasks"] .task-item{
+  background:#f8fafc;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:10px 12px;
+  box-shadow:0 1px 1px rgba(0,0,0,.03);
+}
+
+body[class*="_page_ca-tasks"] .ca-card-task > div:first-child strong,
+body[class*="_page_ca-tasks"] .ca-task-card > div:first-child strong,
+body[class*="_page_ca-tasks"] .kanban-card > strong{
+  display:block;
+  font-weight:600;
+  margin-bottom:6px;
+  color:#111827;
+}
+
+body[class*="_page_ca-tasks"] .ca-card-task .meta,
+body[class*="_page_ca-tasks"] .ca-task-card .meta,
+body[class*="_page_ca-tasks"] .kanban-card .meta{
+  font-size:12px;
+  color:#6b7280;
+}
+
+body[class*="_page_ca-tasks"] .ca-card-task .button,
+body[class*="_page_ca-tasks"] .ca-task-card .button,
+body[class*="_page_ca-tasks"] .kanban-card .button{
+  margin-top:8px;
+}
+
+/* Quá hạn: viền đỏ giống ảnh #2 */
+body[class*="_page_ca-tasks"] .ca-card-task.overdue,
+body[class*="_page_ca-tasks"] .ca-task-card.overdue,
+body[class*="_page_ca-tasks"] .kanban-card.overdue,
+body[class*="_page_ca-tasks"] .task-item.overdue{
+  border-color:#ef4444;
+  box-shadow:inset 0 0 0 1px rgba(239,68,68,.28);
+}
+
+/* Khi kéo thả vào cột */
+body[class*="_page_ca-tasks"] .ca-drop.dragover{
+  outline:2px dashed #93c5fd;
+  outline-offset:4px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1400px){
+  body[class*="_page_ca-tasks"] .ca-board,
+  body[class*="_page_ca-tasks"] .kanban-board{
+    grid-template-columns:repeat(4,minmax(220px,1fr));
+  }
+}
+@media (max-width:1180px){
+  body[class*="_page_ca-tasks"] .ca-board,
+  body[class*="_page_ca-tasks"] .kanban-board{
+    grid-template-columns:repeat(3,minmax(220px,1fr));
+  }
+}
+@media (max-width:960px){
+  body[class*="_page_ca-tasks"] .ca-board,
+  body[class*="_page_ca-tasks"] .kanban-board{
+    grid-template-columns:repeat(2,minmax(220px,1fr));
+  }
+}

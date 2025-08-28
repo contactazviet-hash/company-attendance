@@ -1,0 +1,88 @@
+:root{
+  --ca-bg:#fff; --ca-border:#e5e7eb; --ca-muted:#6b7280;
+  --st-todo:#9ca3af; --st-inprogress:#2563eb; --st-done:#10b981; --st-onhold:#f59e0b; --st-canceled:#6b7280;
+}
+
+.ca-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ca-cal .head{
+  position:sticky;top:0;z-index:1;background:#f8fafc;border:1px solid var(--ca-border);
+  border-radius:10px;text-align:center;font-weight:600;padding:6px
+}
+.ca-cal .cell{
+  background:var(--ca-bg);border:1px solid var(--ca-border);border-radius:10px;
+  min-height:120px;padding:6px;display:flex;flex-direction:column
+}
+.ca-cal .cell.is-weekend{background:#fbfbfd}
+.ca-cal .cell.is-today{outline:2px solid var(--st-inprogress);outline-offset:-2px;background:#f0f7ff}
+
+.ca-cal .cell-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ca-cal .day{font-weight:600}
+.ca-cal .count{background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 6px;font-size:11px}
+
+.ca-cal .tasks{display:flex;flex-direction:column;gap:4px;overflow:auto;max-height:140px}
+@media (min-width:1280px){ .ca-cal .cell{min-height:150px} .ca-cal .tasks{max-height:180px} }
+
+.ca-tag, .task-pill{
+  display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--ca-border);
+  background:#fff;border-radius:8px;font-size:12px;line-height:1.3;text-decoration:none;color:#111827
+}
+.task-pill{border-left-width:4px}
+.task-pill .title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-pill .time{font-variant-numeric:tabular-nums;color:var(--ca-muted)}
+
+.task-pill.status-todo{border-left-color:var(--st-todo)}
+.task-pill.status-in_progress{border-left-color:var(--st-inprogress)}
+.task-pill.status-done{border-left-color:var(--st-done);opacity:.6;text-decoration:line-through}
+.task-pill.status-on_hold{border-left-color:var(--st-onhold)}
+.task-pill.status-canceled{border-left-color:var(--st-canceled);opacity:.5}
+
+.task-pill.overdue:not(.status-done){border-left-color:#ef4444;background:#fff7f7}
+.task-pill.priority-high:not(.status-done){box-shadow:inset 0 0 0 1px #ef4444}
+.task-pill.priority-urgent:not(.status-done){box-shadow:inset 0 0 0 1px #b91c1c}
+
+/* legend */
+.ca-legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.ca-legend .dot{width:10px;height:10px;border-radius:999px;display:inline-block;margin-right:6px;vertical-align:middle}
+.ca-legend .todo{background:var(--st-todo)} .ca-legend .inprog{background:var(--st-inprogress)}
+.ca-legend .done{background:var(--st-done)} .ca-legend .hold{background:var(--st-onhold)}
+.ca-legend .cancel{background:var(--st-canceled)}
+/* Recurring ghost items on calendar */
+.ca-cal-item--recurring {
+  border: 1px dashed #94a3b8; /* slate-400 */
+  background: rgba(148,163,184,.08);
+}
+.ca-cal-item--recurring .ca-cal-badge {
+  margin-left: 6px;
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #64748b; /* slate-500 */
+  color: #fff;
+}
+/* Tooltip */
+.ca-tip{
+  position:fixed; z-index:9999; pointer-events:none;
+  opacity:0; transform:translateY(6px);
+  transition:opacity .08s ease, transform .08s ease;
+  background:#111827; color:#fff; border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  padding:10px 12px; max-width:320px; font-size:12px; line-height:1.45;
+}
+.ca-tip.show{opacity:1; transform:translateY(0)}
+.ca-tip .tt-title{font-weight:600; margin-bottom:6px}
+.ca-tip .tt-title em{font-style:normal; font-weight:500; opacity:.8}
+.ca-tip .tt-line + .tt-line{margin-top:3px}
+
+/* Nhãn TX */
+.task-pill.status-recurring{border:1px dashed #94a3b8; background:rgba(148,163,184,.08)}
+.task-pill .badge-tx{margin-left:6px; font-size:11px; padding:0 6px; border-radius:10px; background:#64748b; color:#fff}
+
+
+/* gợi ý: có thể đã có sẵn trong file css của bạn
+.ca-cal .head{font-weight:600}
+.ca-cal .cell{background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:6px 8px}
+.ca-cal .cell.is-today{box-shadow:inset 0 0 0 2px #2563eb}
+.ca-cal .cell-header{display:flex; justify-content:space-between; margin-bottom:6px}
+.ca-cal .tasks .task-pill{display:flex; align-items:center; gap:8px; padding:3px 8px; border-radius:8px; margin:3px 0; text-decoration:none}
+.ca-cal .tasks .task-pill .time{min-width:42px; opacity:.8}
+*/

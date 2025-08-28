@@ -1,0 +1,103 @@
+/* =========================
+   Company Attendance — Admin Settings
+   Mục tiêu:
+   - 2 cột chia đều, tự lấp khoảng trống (dense)
+   - Card gọn đẹp cho mọi form/section
+   - Hàng giờ ca thẳng hàng (6 cột)
+   - Responsive: <1024px xuống 1 cột
+   ========================= */
+
+/* 1) Grid 2 cột cho trang Cài đặt của plugin (screen: attendance_page_ca-settings) */
+body.attendance_page_ca-settings .wrap {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr); /* 2 cột chia đều */
+  gap: 16px;
+  grid-auto-flow: row dense; /* tự lấp khoảng trống bên phải */
+  align-items: start;
+  max-width: 1100px;
+}
+
+/* Tiêu đề & notice luôn full width */
+body.attendance_page_ca-settings .wrap > h1,
+body.attendance_page_ca-settings .wrap > .notice {
+  grid-column: 1 / -1;
+}
+
+/* 2) Card style: áp dụng cho mọi form/section trong trang này */
+body.attendance_page_ca-settings .wrap > form,
+body.attendance_page_ca-settings .wrap > section,
+body.attendance_page_ca-settings .wrap > div.ca-card {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  min-width: 0; /* tránh tràn cột */
+}
+
+/* Tiêu đề trong card */
+body.attendance_page_ca-settings .wrap > form h2,
+body.attendance_page_ca-settings .wrap > section h2,
+.ca-card h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+/* Form table gọn, canh cột đều nhau */
+body.attendance_page_ca-settings .form-table { margin-top: 0; }
+body.attendance_page_ca-settings .form-table th {
+  width: 220px;           /* cột nhãn trái */
+  vertical-align: top;
+  padding-top: 8px;
+}
+body.attendance_page_ca-settings input[type="text"],
+body.attendance_page_ca-settings input[type="number"],
+body.attendance_page_ca-settings input[type="time"],
+body.attendance_page_ca-settings select {
+  max-width: 320px;
+  box-sizing: border-box;
+}
+.ca-settings .form-table th {
+    width: 100px;
+}
+/* 3) Hàng giờ ca: 6 cột (Nhãn/Input x3), thẳng hàng */
+.ca-time-grid {
+    display: flex;
+    /* grid-template-columns: 120px 160px 120px 160px 140px 100px; */
+    align-items: flex-start;
+    gap: 10px 12px;
+    max-width: 820px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.ca-time-grid .lbl { font-weight: 500; color: #23282d; width: 100px;}
+.ca-time-grid input[type="time"]   { width: 160px; }
+.ca-time-grid input[type="number"] { width: 100px; }
+
+/* Nhóm nút */
+.ca-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Diagnostics box */
+.ca-diagnostic {
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 10px;
+  padding: 12px;
+  max-width: 720px;
+}
+
+/* Tùy chọn: phần nào muốn full width thì thêm class .ca-span-2 vào container */
+.ca-span-2 { grid-column: 1 / -1; }
+
+/* 4) Responsive: dưới 1024px chuyển về 1 cột */
+@media (max-width: 1023.98px) {
+  body.attendance_page_ca-settings .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5) Giữ tương thích với các class cũ (nếu bạn vẫn bọc .ca-settings-page / .ca-grid / .ca-card) */
+.ca-settings-page { max-width: 1100px; margin-top: 12px; }
+.ca-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 1024px) { .ca-grid { grid-template-columns: 1fr 1fr; } }
+.ca-card + .ca-card { margin-top: 0; } /* khi dùng .ca-grid đã có gap */

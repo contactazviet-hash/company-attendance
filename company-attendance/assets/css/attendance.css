@@ -1,0 +1,205 @@
+/* ===== Khung chung ===== */
+.ca-panel { padding: 8px 12px; }
+.ca-actions { display:flex; align-items:center; gap:12px; margin:12px 0; }
+.ca-status { font-size:14px; color:#1f2937; }
+.ca-note { margin-top:10px; color:#6b7280; font-size:13px; }
+.ca-table td, .ca-table th { vertical-align: middle; }
+
+/* ===== Cấu hình lương: bố cục gọn gàng ===== */
+.ca-salary-wrap .ca-std-form {
+  margin: 12px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ca-salary-wrap .ca-input-small { width: 80px; }
+.ca-salary-wrap .ca-input-money { width: 120px; }
+
+.ca-salary-table { table-layout: fixed; }
+.ca-salary-table th, .ca-salary-table td { vertical-align: top; }
+.ca-salary-table .col-user  { width: 220px; }
+.ca-salary-table .col-num   { width: 140px; }
+.ca-salary-table .col-sm    { width: 90px; text-align: left; }
+.ca-salary-table .col-allow { width: 300px; }
+
+.ca-allow-json {
+  width: 100%;
+  min-height: 44px;
+  max-height: 110px;    /* gói gọn, có scroll nếu dài */
+  overflow: auto;
+  resize: vertical;     /* vẫn cho kéo cao hơn khi cần */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre;     /* giữ format JSON */
+}
+.ca-allow-note { margin: 6px 0 12px; }
+.ca-allow-hint { margin-top: 6px; color: #555; font-size: 12px; }
+
+/* ============ Calendar (clean) ============ */
+
+/* Khung lịch: chống tràn + căn giữa */
+.ca-cal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 980px;       /* NGĂN tràn ngang */
+  margin: 16px auto;      /* CĂN GIỮA */
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+
+/* Thanh điều hướng */
+.ca-cal-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef0f2;
+}
+#ca-cal-title { font-size: 15px; }
+
+/* Lưới lịch */
+.ca-cal-grid { padding: 12px; }
+
+/* Hàng & ô ngày */
+.ca-cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Header thứ */
+.ca-cal-head .cell {
+  text-align: center;
+  font-weight: 600;
+  color: #5f6b7a;
+  font-size: 12.5px;
+  padding: 6px 0;
+  background: #f8fafc;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+}
+
+/* Ô ngày */
+.ca-cal .cell {
+  min-height: 110px;               /* cao đều */
+  padding: 8px 8px 30px;           /* chừa đáy cho nút */
+  border: 1px solid #edf0f4;
+  border-radius: 10px;
+  background: #fbfdff;
+  position: relative;
+  overflow: hidden;                /* NGĂN tràn nội dung */
+  transition: box-shadow .15s ease, transform .05s ease;
+}
+.ca-cal .cell:hover {
+  box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 2px 8px rgba(0,0,0,.06);
+}
+.ca-cal .cell.dim { opacity: .45; }
+.ca-cal .cell.today {
+  border-color: #1d6fd6;
+  background: #f1f7ff;
+  box-shadow: inset 0 0 0 1px #1d6fd6;
+}
+
+/* Chủ nhật tô màu số ngày */
+.ca-cal-row:not(.ca-cal-head) .cell:nth-child(7) .date { color: #cf3a3a; }
+
+/* Số ngày */
+.ca-cal .date {
+  font-weight: 700;
+  font-size: 13px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+/* Sáng/Chiều */
+.ca-cal .shifts { display: grid; row-gap: 2px; }
+.ca-cal .shifts .s {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; line-height: 1.35; color: #475569;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+}
+
+/* Nghỉ */
+.ca-cal .leave {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #3b5ccc;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+}
+
+/* Nút trong ô ngày (chỉ hôm nay) */
+.ca-cal .actions { position: absolute; right: 6px; bottom: 6px; }
+.ca-cal .actions .button.button-small { height: 26px; padding: 0 8px; font-size: 12px; }
+
+/* Badges trạng thái */
+.badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 18px;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+.badge.ok      { background:#e8f7ee; border-color:#c8ebd6; color:#256c3c; }
+.badge.in      { background:#fff6e6; border-color:#f6d8a4; color:#8a5a00; }
+.badge.invalid { background:#fdeaea; border-color:#f5c2c0; color:#b42318; }
+.badge.leave   { background:#eaf1ff; border-color:#cfe0ff; color:#2759c5; }
+.badge.none    { background:#f3f4f6; border-color:#e5e7eb; color:#94a3b8; }
+
+/* Chú giải */
+.ca-cal-legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  padding: 0 12px 12px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .ca-cal { max-width: 860px; }
+  .ca-cal .cell { min-height: 100px; }
+}
+@media (max-width: 980px) {
+  .ca-cal { max-width: 100%; }
+  .ca-cal .cell { min-height: 96px; }
+}
+
+/* Thẻ công việc trong lịch */
+.ca-task{
+  position: relative;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:8px;
+  padding:6px 8px 12px;          /* chừa chỗ cho thanh progress bên trong */
+}
+
+/* Nền xám của thanh tiến độ (full chiều rộng) */
+.ca-task::before,
+.ca-task::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  height:3px;
+  bottom:4px;                    /* nằm sát đáy thẻ; đổi thành -2px nếu muốn chạy bên ngoài */
+  border-radius:0 0 8px 8px;
+  pointer-events:none;
+}
+.ca-task::before{
+  background:#e5e7eb;           /* rail xám */
+}
+
+/* Phần đã hoàn thành —— chiều rộng theo biến --p (0%..100%) */
+.ca-task::after{
+  right:auto;                    /* cho phép set width thay vì right */
+  width:var(--p,0%);             /* <- bạn set biến này khi render */
+  background:var(--bar-color,#22c55e);
+}
+
+/* Tuỳ chọn: màu theo trạng thái */
+.ca-task.--doing::after   { background:#f59e0b; } /* đang làm */
+.ca-task.--blocked::after { background:#ef4444; } /* bị chặn */
+.ca-task.--done::after    { background:#22c55e; } /* xong */
